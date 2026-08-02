@@ -1,0 +1,32 @@
+name: Build Typst
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Install Typst
+        uses: typst-community/setup-typst@v4
+        with:
+          typst-version: 0.15.1
+
+      - name: Check Typst
+        run: typst --version
+
+      - name: Build PDF
+        run: |
+          mkdir output
+          typst compile index.typ output/index.pdf
+
+      - name: Upload PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: pdf
+          path: output/
