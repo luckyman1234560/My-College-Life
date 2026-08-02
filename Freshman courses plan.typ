@@ -1,6 +1,3 @@
-#import "/module-wky/module-wky.typ": *
-#show: wky-style
-#import "@preview/tblr:0.5.0": *
 #import "src/table generator.typ": *
 
 // ==================================================================
