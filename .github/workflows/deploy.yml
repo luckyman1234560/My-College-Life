@@ -1,4 +1,4 @@
-name: Build Typst
+name: Build Typst HTML
 
 on:
   push:
@@ -13,20 +13,22 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Install Typst
-        uses: typst-community/setup-typst@v4
-        with:
-          typst-version: 0.15.1
+        uses: typst-community/setup-typst@v5
 
       - name: Check Typst
         run: typst --version
 
-      - name: Build PDF
+      - name: Build HTML
         run: |
-          mkdir output
-          typst compile index.typ output/index.pdf
+          mkdir -p output
+          typst compile \
+            --format html \
+            --features html \
+            "Freshman courses plan.typ" \
+            output/index.html
 
-      - name: Upload PDF
+      - name: Upload HTML
         uses: actions/upload-artifact@v4
         with:
-          name: pdf
+          name: website
           path: output/
