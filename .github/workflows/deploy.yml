@@ -33,7 +33,11 @@ jobs:
       - name: Build HTML
         run: |
           mkdir -p output
-          echo "<h1>Hello GitHub Pages</h1>" > output/index.html
+          typst compile \
+            --format html \
+            --features html \
+            "Freshman courses plan.typ" \
+            output/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
