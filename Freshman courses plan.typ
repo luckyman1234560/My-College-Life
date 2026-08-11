@@ -1,3 +1,6 @@
+#import "/module-wky/module-wky.typ": *
+#show: wky-style
+
 #import "src/table generator.typ": *
 
 // ==================================================================
@@ -53,6 +56,7 @@
     time: (("一", (3, 4)), ("五", (3, 4))),
     link: (professor: "郭柏齡", no: 41606),
     highlight: color.olive.lighten(55%),
+    short: "生科通論",
   ),
   "計算機程式": (
     credit: 3,
@@ -113,11 +117,14 @@
     time: (("一", (8, 9)),),
     link: (professor: "翁德怡", no: 44050),
     remark: "通識 A5",
+    highlight: maroon.lighten(60%),
+    short: "國民法官",
   ),
   "社會學": (
     credit: 3,
-    time: (("三", (6, 7, 8)),),
-    link: (professor: "簡妤儒", no: 41900),
+    time: (("五", (7, 8, 9)),),
+    link: (professor: "曾嬿芬", no: 26524),
+    highlight: purple.lighten(40%),
   ),
 )
 
